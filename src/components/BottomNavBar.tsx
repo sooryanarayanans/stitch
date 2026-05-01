@@ -7,26 +7,25 @@ export const BottomNavBar: React.FC = () => {
 
   const isActive = (route: string) => path === route;
 
+  const navItems = [
+    { name: 'Home', icon: 'home', route: '/' },
+    { name: 'Transactions', icon: 'account_balance_wallet', route: '/transactions' },
+    { name: 'People', icon: 'group', route: '/people' },
+    { name: 'Reports', icon: 'bar_chart', route: '/reports' }
+  ];
+
   return (
-    <nav className="fixed bottom-6 left-1/2 -translate-x-1/2 w-[92%] max-w-md z-50 glass-surface rounded-[28px] py-3 px-6 shadow-[0_8px_32px_rgba(0,88,188,0.12)] flex justify-between items-center">
-      <Link to="/" className={`p-2 transition-all ${isActive('/') ? 'text-blue-700 bg-blue-50/50 rounded-xl' : 'text-slate-400 hover:bg-white/50 rounded-xl'}`}>
-        <span className="material-symbols-outlined" style={{ fontVariationSettings: isActive('/') ? "'FILL' 1" : "'FILL' 0" }}>home</span>
-      </Link>
-      <Link to="/transactions" className={`p-2 transition-all ${isActive('/transactions') ? 'text-blue-700 bg-blue-50/50 rounded-xl' : 'text-slate-400 hover:bg-white/50 rounded-xl'}`}>
-        <span className="material-symbols-outlined" style={{ fontVariationSettings: isActive('/transactions') ? "'FILL' 1" : "'FILL' 0" }}>account_balance_wallet</span>
-      </Link>
-
-      {/* Center Add FAB */}
-      <Link to="/add" className="w-14 h-14 premium-gradient rounded-full flex items-center justify-center text-white shadow-lg -mt-12 border-4 border-surface active:scale-90 transition-transform duration-300">
-        <span className="material-symbols-outlined text-3xl">add</span>
-      </Link>
-
-      <Link to="/friends" className={`p-2 transition-all ${isActive('/friends') ? 'text-blue-700 bg-blue-50/50 rounded-xl' : 'text-slate-400 hover:bg-white/50 rounded-xl'}`}>
-        <span className="material-symbols-outlined" style={{ fontVariationSettings: isActive('/friends') ? "'FILL' 1" : "'FILL' 0" }}>group</span>
-      </Link>
-      <Link to="/reports" className={`p-2 transition-all ${isActive('/reports') || isActive('/insights') ? 'text-blue-700 bg-blue-50/50 rounded-xl' : 'text-slate-400 hover:bg-white/50 rounded-xl'}`}>
-        <span className="material-symbols-outlined" style={{ fontVariationSettings: isActive('/reports') || isActive('/insights') ? "'FILL' 1" : "'FILL' 0" }}>insert_chart</span>
-      </Link>
+    <nav className="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe pt-2 bg-white dark:bg-gray-950 full-width border-t rounded-t-2xl border-gray-100 dark:border-gray-800 shadow-[0_-4px_16px_rgba(0,0,0,0.04)] md:hidden">
+      {navItems.map((item) => (
+        <Link
+          key={item.name}
+          to={item.route}
+          className={`flex flex-col items-center justify-center px-4 py-1 active:scale-90 transition-all duration-150 ${isActive(item.route) ? 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 rounded-xl' : 'text-gray-400 dark:text-gray-500 hover:text-blue-500 dark:hover:text-blue-300'}`}
+        >
+          <span className="material-symbols-outlined mb-1 text-[24px]" style={{ fontVariationSettings: isActive(item.route) ? "'FILL' 1" : "'FILL' 0" }}>{item.icon}</span>
+          <span className="font-['Inter'] text-[10px] font-medium">{item.name}</span>
+        </Link>
+      ))}
     </nav>
   );
 };
