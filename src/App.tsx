@@ -10,6 +10,8 @@ import { TransactionDetailAlt } from './pages/TransactionDetailAlt';
 import { MonthlyInsights } from './pages/MonthlyInsights';
 import { PinAuth } from './pages/PinAuth';
 import { BudgetManagement } from './pages/BudgetManagement';
+import { MyAccounts } from './pages/MyAccounts';
+import { People } from './pages/People';
 
 function App() {
   return (
@@ -26,6 +28,8 @@ function App() {
         <Route path="/insights" element={<MonthlyInsights />} />
         <Route path="/auth" element={<PinAuth />} />
         <Route path="/budget" element={<BudgetManagement />} />
+        <Route path="/accounts" element={<MyAccounts />} />
+        <Route path="/people" element={<People />} />
       </Routes>
     </BrowserRouter>
   );

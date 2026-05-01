@@ -1,50 +1,53 @@
 import React from 'react';
 
-
 interface TopAppBarProps {
   title?: string;
   showBack?: boolean;
   onBack?: () => void;
-  showNotifications?: boolean;
+  showSettings?: boolean;
   showProfile?: boolean;
   className?: string;
 }
 
 export const TopAppBar: React.FC<TopAppBarProps> = ({
-  title = 'Wealth',
+  title = 'Lucid Finance',
   showBack = false,
   onBack,
-  showNotifications = true,
+  showSettings = true,
   showProfile = true,
   className = '',
 }) => {
   return (
-    <header className={`sticky top-0 z-50 bg-white/70 backdrop-blur-md border-b border-white/40 px-6 py-4 flex justify-between items-center ${className}`}>
+    <header className={`sticky top-0 z-50 flex items-center justify-between px-4 py-3 w-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-100 dark:border-gray-800 ${className}`}>
       <div className="flex items-center gap-3">
-        {showBack && (
-          <button onClick={onBack} className="p-2 -ml-2 text-primary hover:bg-surface-container rounded-full transition-colors">
-            <span className="material-symbols-outlined">arrow_back</span>
-          </button>
-        )}
-        {!showBack && showProfile && (
-          <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/20 bg-surface-container-highest">
-            <img alt="User Profile" className="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALzPTdWFnl5ZBnAIii2amfnd14rYR_b4-hGKScEguZ2OiCheZsPs9E-wYJtboM1oonfu00cBfZmLKdXntN6INnT4A4gXVtR8cmDS3UHXUFCTtlCP-QNf_GhbkVXWXE4fvxrCPCFAdgSWRI3RikdI4MSMcB4LdZN9wIPoVKmN2EN1ioiZ1R56LzVTfWyJpoeWt2Myr1kqA0r-3FT3jVrY1JNj7RTq83PE0ZVq7mCT-sc-oH7fyDWDhA1phrwXNUONPdcJzYXlGthxUL" />
-          </div>
-        )}
-        <span className="font-manrope font-bold text-lg tracking-tight text-primary">{title}</span>
-      </div>
-      <div className="flex items-center gap-4">
-        {showNotifications && (
-          <button className="p-2 text-primary hover:opacity-80 transition-opacity active:scale-95 duration-200">
-            <span className="material-symbols-outlined">notifications</span>
-          </button>
-        )}
-        {showBack && showProfile && (
-          <div className="w-8 h-8 rounded-full overflow-hidden border border-primary/20 bg-surface-container-highest">
-            <img alt="User Profile" className="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALzPTdWFnl5ZBnAIii2amfnd14rYR_b4-hGKScEguZ2OiCheZsPs9E-wYJtboM1oonfu00cBfZmLKdXntN6INnT4A4gXVtR8cmDS3UHXUFCTtlCP-QNf_GhbkVXWXE4fvxrCPCFAdgSWRI3RikdI4MSMcB4LdZN9wIPoVKmN2EN1ioiZ1R56LzVTfWyJpoeWt2Myr1kqA0r-3FT3jVrY1JNj7RTq83PE0ZVq7mCT-sc-oH7fyDWDhA1phrwXNUONPdcJzYXlGthxUL" />
-          </div>
+        {showBack ? (
+          <>
+            <button aria-label="Go back" onClick={onBack} className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors active:scale-95 duration-200">
+              <span className="material-symbols-outlined text-text-primary">arrow_back</span>
+            </button>
+            <h1 className="font-headline-md text-headline-md text-text-primary text-center absolute left-1/2 -translate-x-1/2">
+              {title}
+            </h1>
+          </>
+        ) : (
+          <>
+            {showProfile && (
+              <div className="w-8 h-8 rounded-full bg-surface-container overflow-hidden">
+                <img alt="User Profile" className="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfngBzQS1j-R_MXV9AHd-3ifZYVIj8wYpQfnzNz1VIZFuu2HcA4mVraVPF-Gll6sPS6lRIaUsFYHmieyHSxaHqY88Rx9_kXSTonuUf1iPC7uaatgu18lTjRg8Ia-HjdMD5el3PEMM9439wN7MSUkL0cYfQEOlK5FBUey4dFTqqKi-G3seQ4q5BHbqgmf-I1Vcgwo4ultxnJJ5K1rOdzSZv80O-xxv-DnMWX2eOJB_cm_dubR2d3wsr4X81C3fCJoo2OfzhUB9Xb6M" />
+              </div>
+            )}
+            <h1 className="text-xl font-black text-blue-700 dark:text-blue-400 tracking-tighter">{title}</h1>
+          </>
         )}
       </div>
+
+      {showSettings ? (
+        <button className="w-10 h-10 flex items-center justify-center text-blue-600 dark:text-blue-500 hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200">
+          <span className="material-symbols-outlined" data-icon="settings">settings</span>
+        </button>
+      ) : showBack ? (
+        <div className="w-10 h-10"></div>
+      ) : null}
     </header>
   );
 };
